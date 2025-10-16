@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Responsive Component for Mobile and Desktop</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fafbfc;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 700px;
+            margin: 30px auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #0001;
+            padding: 30px;
+        }
+        
+        .student-info {
+            display: flex;
+            gap: 24px;
+            flex-direction: row;
+        }
+        
+        .item {
+            padding: 18px;
+            border-radius: 7px;
+            background: #f0f4f8;
+            margin: 0 0 12px 0;
+            flex: 1 1 0;
+        }
+        
+        @media (max-width: 767px) {
+            .student-info {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Responsive Student Info Component</h2>
+        <div>
+            <b>Resize</b> your browser window to see horizontal & vertical layouts.
+        </div>
+        <div id="student-info" class="student-info">
+            <div class="item">
+                <b>Name:</b> Priya Verma
+            </div>
+            <div class="item">
+                <b>ID:</b> 23CSE1234
+            </div>
+            <div class="item">
+                <b>Course:</b> React Development
+            </div>
+        </div>
+        <br/>
+        <div id="msg" style="font-size: 1.05em; color: #226;">
+            <!-- JS sets message based on width -->
+        </div>
+    </div>
+    <script>
+        function updateMsg() {
+            const msg = document.getElementById('msg');
+            if (window.innerWidth >= 768) {
+                msg.textContent = "Layout: Horizontal (Screen ≥ 768px)";
+            } else {
+                msg.textContent = "Layout: Vertical (Screen < 768px)";
+            }
+        }
+        window.addEventListener('resize', updateMsg);
+        updateMsg();
+    </script>
+</body>
+
+</html>
